@@ -23,6 +23,8 @@ Receive text, images, voice and files. Replies support text, images, existing AM
 
 Attachments are at most 5 MiB. AMR replies are at most 60 seconds and 2 MiB; media has no additional caption. Reuse a source attachment by index. Text files include bounded UTF-8/UTF-16 excerpts; protected Linux processing can add PDF/Office extraction and optional local transcription. Original bytes remain available. See [media](docs/media.en.md).
 
+Use `get_dingtalk_attachment` to read more text by `text_offset`, PDF pages or Office XML parts. With local Whisper enabled, use `start_ms` and `duration_ms` for audio. Keep the original `message_id` and `attachment_index` and pass every field from `next` into the next call. Stop when access expires or `next` is absent.
+
 Keep one consumer and preserve the original database, storage key, binding and subscription when upgrading. Inspect gateway and dot subscription state separately. Unknown sends remain `uncertain` for review.
 
 ## Owner notifications
